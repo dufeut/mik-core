@@ -88,6 +88,10 @@ impl StructuredJson {
                 let map: serde_json::Map<String, Value> = pairs
                     .iter()
                     .take(100) // Limit object size
+                    // serde_json reserves "$serde_json::private::*" keys as internal markers
+                    // (RawValue, arbitrary_precision numbers); a Value holding one cannot
+                    // round-trip by design, so it is not a valid test of the invariant.
+                    .filter(|(k, _)| !k.starts_with("$serde_json::private::"))
                     .map(|(k, v)| (k.clone(), v.to_value(depth + 1)))
                     .collect();
                 Value::Object(map)
