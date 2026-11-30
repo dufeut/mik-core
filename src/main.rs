@@ -55,7 +55,7 @@ EXAMPLES:
   mik build -rc                     Release build with composition
   mik run                           Run on port 3000
 
-For more help, see: https://github.com/dufeutech/mik";
+For more help, see: https://github.com/dufeut/mik-core";
 
 #[derive(Parser)]
 #[command(name = "mik")]
@@ -535,8 +535,8 @@ async fn main() -> Result<()> {
             } else {
                 // Default to GitHub template based on language
                 Some(match lang {
-                    Language::Rust => "dufeutech/mik-handler-template".to_string(),
-                    Language::TypeScript => "dufeutech/mik-handler-template-ts".to_string(),
+                    Language::Rust => "dufeut/mik-template".to_string(),
+                    Language::TypeScript => "dufeut/mik-handler-template-ts".to_string(),
                 })
             };
 

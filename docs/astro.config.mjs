@@ -5,8 +5,8 @@ import rehypeMermaid from "rehype-mermaid";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://dufeutech.github.io",
-  base: "/mik",
+  site: "https://dufeut.github.io",
+  base: "/mik-core",
   markdown: {
     rehypePlugins: [
       [
@@ -30,7 +30,7 @@ export default defineConfig({
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/dufeutech/mik",
+          href: "https://github.com/dufeut/mik-core",
         },
       ],
       logo: {
@@ -69,7 +69,7 @@ export default defineConfig({
       ],
       pagefind: true,
       editLink: {
-        baseUrl: "https://github.com/dufeutech/mik/edit/main/docs/",
+        baseUrl: "https://github.com/dufeut/mik-core/edit/main/docs/",
       },
       lastUpdated: true,
     }),

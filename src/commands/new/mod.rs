@@ -18,7 +18,7 @@ use std::process::Command;
 pub use templates::{Language, Template};
 
 /// OCI reference for the WIT package.
-const WIT_OCI_REF: &str = "ghcr.io/dufeutech/mik-sdk-wit";
+const WIT_OCI_REF: &str = "ghcr.io/dufeut/mik-sdk-wit";
 /// WIT cache filename within the tools directory.
 const WIT_CACHE_FILENAME: &str = "wit/core.wit";
 
@@ -207,7 +207,7 @@ fn print_next_steps(project_name: &str, lang: Language) {
     }
 
     println!();
-    println!("Documentation: https://dufeutech.github.io/mik/guides/building-components/");
+    println!("Documentation: https://dufeut.github.io/mik-core/guides/building-components/");
 }
 
 /// Check if running in interactive mode (TTY).
