@@ -11,7 +11,6 @@
 
 use arbitrary::Arbitrary;
 use libfuzzer_sys::fuzz_target;
-use mik::config::Config;
 use mik::manifest::Manifest;
 
 /// Structured input for more targeted config fuzzing.
@@ -19,20 +18,8 @@ use mik::manifest::Manifest;
 struct ConfigInput {
     /// Raw TOML string to test
     toml_string: String,
-    /// Which config format to try
-    config_type: ConfigType,
     /// Whether to inject adversarial patterns
     adversarial: Option<AdversarialPattern>,
-}
-
-#[derive(Arbitrary, Debug)]
-enum ConfigType {
-    /// Legacy mikrozen.toml format (Config)
-    Legacy,
-    /// Modern mik.toml format (Manifest)
-    Modern,
-    /// Try both formats
-    Both,
 }
 
 #[derive(Arbitrary, Debug)]
@@ -148,40 +135,10 @@ version = "0.1.0"
 }
 
 fuzz_target!(|data: ConfigInput| {
-    let toml_str = data.build();
-
-    match data.config_type {
-        ConfigType::Legacy => {
-            test_legacy_config(&toml_str);
-        }
-        ConfigType::Modern => {
-            test_modern_manifest(&toml_str);
-        }
-        ConfigType::Both => {
-            test_legacy_config(&toml_str);
-            test_modern_manifest(&toml_str);
-        }
-    }
+    // The legacy mikrozen.toml `Config` was removed from mik; mik.toml (`Manifest`)
+    // is the only config format left to fuzz.
+    test_modern_manifest(&data.build());
 });
-
-/// Test parsing as legacy Config (mikrozen.toml format).
-fn test_legacy_config(toml_str: &str) {
-    // The parser must never panic
-    let result: Result<Config, _> = toml::from_str(toml_str);
-
-    if let Ok(config) = result {
-        // If parsing succeeded, validation must not panic
-        let _validation = config.validate();
-
-        // INVARIANT: If we have a valid Config, package fields exist
-        // (they're required by the struct)
-        assert!(
-            !config.package.name.is_empty() || config.package.name.is_empty(),
-            "package.name field must exist"
-        );
-    }
-    // Errors are expected for malformed TOML - no action needed
-}
 
 /// Test parsing as modern Manifest (mik.toml format).
 fn test_modern_manifest(toml_str: &str) {

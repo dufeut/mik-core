@@ -45,8 +45,12 @@ impl ModuleNameInput {
                 SeparatorType::BackSlash => "\\",
                 SeparatorType::Both => "/\\",
             };
-            let pos = result.len() / 2;
-            result.insert_str(pos.min(result.len()), sep);
+            // Byte midpoint, moved back to a char boundary: `insert` panics mid-UTF-8.
+            let mut pos = result.len() / 2;
+            while !result.is_char_boundary(pos) {
+                pos -= 1;
+            }
+            result.insert_str(pos, sep);
         }
 
         if self.inject_control {

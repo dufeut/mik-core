@@ -17,7 +17,7 @@ libfuzzer-sys = "0.4"
 arbitrary = { version = "1", features = ["derive"] }
 
 # For JSON fuzzing
-serde_json = "1.0"
+serde_json = { version = "1.0", features = ["float_roundtrip"] } # exact float round-trip, asserted by fuzz_json_parsing
 
 # For TOML config fuzzing
 toml = "0.8"

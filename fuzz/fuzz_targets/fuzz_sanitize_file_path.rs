@@ -34,8 +34,12 @@ impl PathInput {
 
         if self.inject_null {
             // Inject null byte at various positions
-            let pos = result.len() / 2;
-            result.insert(pos.min(result.len()), '\0');
+            // Byte midpoint, moved back to a char boundary: `insert` panics mid-UTF-8.
+            let mut pos = result.len() / 2;
+            while !result.is_char_boundary(pos) {
+                pos -= 1;
+            }
+            result.insert(pos, '\0');
         }
 
         if self.inject_traversal {
