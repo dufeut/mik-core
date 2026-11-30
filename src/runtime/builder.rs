@@ -166,9 +166,7 @@ impl SystemConfig {
         sys.refresh_memory();
 
         let total_memory_bytes = sys.total_memory();
-        let cpu_cores = std::thread::available_parallelism()
-            .map(std::num::NonZero::get)
-            .unwrap_or(4);
+        let cpu_cores = std::thread::available_parallelism().map_or(4, std::num::NonZero::get);
 
         // Cache size: ~1 module per 10MB of RAM, capped at 1000
         let cache_size = ((total_memory_bytes / (10 * 1024 * 1024)) as usize).clamp(10, 1000);

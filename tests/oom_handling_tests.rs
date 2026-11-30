@@ -389,13 +389,11 @@ async fn test_oom_logged_properly() {
         .expect("Failed to start real test host");
 
     // Get initial metrics (if endpoint exists)
-    let initial_metrics = host.get("/metrics").await.ok().and_then(|r| {
-        if r.status().is_success() {
-            Some(r)
-        } else {
-            None
-        }
-    });
+    let initial_metrics = host
+        .get("/metrics")
+        .await
+        .ok()
+        .filter(|r| r.status().is_success());
 
     // Trigger OOM
     println!("Triggering OOM event...");

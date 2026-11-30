@@ -24,6 +24,7 @@
 #![allow(clippy::trivially_copy_pass_by_ref)] // Consistency in API signatures
 #![allow(clippy::too_many_lines)] // Complex HTTP handlers require more lines
 #![allow(clippy::redundant_pub_crate)] // Explicit pub(crate) documents intent, aids refactoring
+#![allow(clippy::assert_is_empty)] // Added in clippy 1.100; the test suite predates it
 
 //! Library crate for mik - exposes modules for testing and integration.
 //!

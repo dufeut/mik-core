@@ -74,8 +74,7 @@ impl SharedState {
         // Get file size for byte-aware cache eviction (async I/O)
         let file_size = tokio::fs::metadata(&path)
             .await
-            .map(|m| m.len() as usize)
-            .unwrap_or(0);
+            .map_or(0, |m| m.len() as usize);
 
         info!("Loading module: {} ({} bytes)", sanitized_name, file_size);
 
@@ -207,8 +206,7 @@ impl SharedState {
         // Get file size for byte-aware cache eviction (async I/O)
         let file_size = tokio::fs::metadata(&wasm_path)
             .await
-            .map(|m| m.len() as usize)
-            .unwrap_or(0);
+            .map_or(0, |m| m.len() as usize);
 
         info!("Loading module: {} ({} bytes)", module_path, file_size);
 

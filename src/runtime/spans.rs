@@ -199,7 +199,7 @@ impl SpanCollector {
     /// Get the number of spans collected.
     #[allow(dead_code)]
     pub fn len(&self) -> usize {
-        self.spans.lock().map(|g| g.len()).unwrap_or(0)
+        self.spans.lock().map_or(0, |g| g.len())
     }
 
     /// Check if no spans have been collected.
