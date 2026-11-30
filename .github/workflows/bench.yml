@@ -41,6 +41,10 @@ jobs:
 
       - name: Run benchmarks
         run: |
+          # Comparisons come from the gh-pages history. Stale baseline dirs restored by
+          # rust-cache make Criterion print "Failed to access file" errors into the
+          # bencher output, which github-action-benchmark then cannot parse.
+          rm -rf target/criterion
           cargo bench --bench runtime_benchmarks -- --noplot --output-format bencher | tee /tmp/benchmark-output.txt
           cargo bench --bench runtime_bench -- --noplot --output-format bencher | tee -a /tmp/benchmark-output.txt
 
